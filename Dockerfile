@@ -1,12 +1,12 @@
-FROM node:24-alpine AS build
+FROM node:22-slim AS build
 
 WORKDIR /app
 
 COPY package*.json ./
-RUN npm ci
+RUN npm ci --legacy-peer-deps
 
 COPY . .
-RUN npm run build:prod --prod
+RUN npm run build:prod
 
 FROM nginx:alpine
 
